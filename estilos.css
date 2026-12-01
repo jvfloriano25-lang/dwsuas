@@ -257,9 +257,7 @@ li {
 
 /* CONVOCATORIAS Y EVENTOS */
 .contenedor-convocatorias,
-.grid-eventos-principal,
-#eventos .contenedor-eventos,
-#eventos .lista-eventos {
+.grid-eventos-principal {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
@@ -285,13 +283,12 @@ li {
     padding: 20px;
 }
 
-/* Marcos de imagen uniformes */
+/* Proporción y tamaño uniformes para TODAS las imágenes de convocatorias y eventos */
 .marco-imagen-convocatoria,
 .marco-imagen-evento,
 .imagen-evento {
     width: 100%;
     aspect-ratio: 16 / 10;
-    height: auto;
     margin: 0 0 12px 0;
     overflow: hidden;
     border-radius: 3px;
@@ -299,7 +296,6 @@ li {
     background-color: #f5f5f5;
 }
 
-/* Imágenes dentro de marcos */
 .marco-imagen-convocatoria img,
 .marco-imagen-evento img,
 .imagen-evento img {
@@ -313,19 +309,15 @@ li {
     margin: 0;
 }
 
-/* Imágenes directas en tarjetas/sección de eventos y convocatorias (las 3 últimas) */
-.tarjeta-convocatoria > img,
-.tarjeta-evento > img,
+.tarjeta-convocatoria img,
+.tarjeta-evento img,
 .grid-eventos-principal img,
-#eventos section img,
-#eventos article img,
-#eventos div:not(.marco-imagen-convocatoria):not(.marco-imagen-evento):not(.imagen-evento) > img {
+#eventos img {
     display: block;
     width: 100%;
     max-width: 100%;
     aspect-ratio: 16 / 10;
     height: auto;
-    max-height: 185px;
     object-fit: cover;
     object-position: center top;
     border-radius: 3px;
@@ -549,9 +541,7 @@ li {
 
 @media (max-width: 900px) {
     .contenedor-convocatorias,
-    .grid-eventos-principal,
-    #eventos .contenedor-eventos,
-    #eventos .lista-eventos {
+    .grid-eventos-principal {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -668,7 +658,6 @@ li {
         width: 100%;
         max-width: 100%;
         aspect-ratio: 16 / 10;
-        height: auto;
         margin: 0 0 12px 0;
     }
 
@@ -679,9 +668,7 @@ li {
 
 @media (max-width: 600px) {
     .contenedor-convocatorias,
-    .grid-eventos-principal,
-    #eventos .contenedor-eventos,
-    #eventos .lista-eventos {
+    .grid-eventos-principal {
         grid-template-columns: 1fr;
     }
 }
