@@ -218,7 +218,8 @@ li {
     margin-bottom: 16px;
 }
 
-.subtitulo-noticias {
+.subtitulo-noticias,
+.subtitulo-convocatorias {
     margin-bottom: 20px;
 }
 
@@ -233,20 +234,31 @@ li {
     border: 1px solid var(--arena-medio);
     border-radius: 5px;
     padding: 18px;
+    display: flex;
+    flex-direction: column;
 }
 
 .tarjeta-noticia img {
     width: 100%;
-    height: 180px;
+    height: 260px;
     object-fit: contain;
+    background-color: #f8f9fa;
     border-radius: 4px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.contenido-noticia {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .tarjeta-noticia a {
     color: var(--azul-medio);
     font-weight: 700;
     text-decoration: none;
+    margin-top: auto;
+    align-self: flex-start;
     transition: color 0.2s ease;
 }
 
@@ -255,26 +267,16 @@ li {
     color: var(--dorado-oscuro);
 }
 
-/* CONVOCATORIAS Y EVENTOS */
+/* CONVOCATORIAS Y EVENTOS (3 COLUMNAS UNIFORMES) */
 .contenedor-convocatorias,
-.grid-eventos-principal {
+.contenedor-eventos {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
     align-items: stretch;
 }
 
-/* Si los eventos están en un contenedor directo dentro de #eventos (fuera de tabla o .tabla-responsiva) */
-#eventos > .contenedor-1080 > div:not(.tabla-responsiva),
-#eventos > div:not(.tabla-responsiva):not(.contenedor-1080) {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    align-items: stretch;
-}
-
-.tarjeta-convocatoria,
-.tarjeta-evento {
+.tarjeta-convocatoria {
     display: flex;
     flex-direction: column;
     background-color: #ffffff;
@@ -285,58 +287,14 @@ li {
     min-width: 0;
 }
 
-.tarjeta-evento {
-    background-color: var(--crema-oficial);
-    border-left: 4px solid var(--dorado-menu);
-    border-radius: 5px;
-    padding: 20px;
-}
-
-/* Marcos de imagen uniformes */
-.marco-imagen-convocatoria,
-.marco-imagen-evento,
-.imagen-evento {
-    width: 100%;
-    height: 170px;
-    margin: 0 0 12px 0;
-    overflow: hidden;
-    border-radius: 3px;
-    flex-shrink: 0;
-    background-color: #f5f5f5;
-}
-
-.marco-imagen-convocatoria img,
-.marco-imagen-evento img,
-.imagen-evento img {
+.tarjeta-convocatoria img {
     display: block;
     width: 100%;
-    max-width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
+    height: 260px;
+    object-fit: contain;
+    background-color: #f8f9fa;
     border-radius: 3px;
-    margin: 0;
-}
-
-/* Cualquier imagen dentro de tarjetas o de la sección de eventos (excluyendo logos del header/footer) */
-.tarjeta-convocatoria img,
-.tarjeta-evento img,
-.grid-eventos-principal img,
-#eventos img {
-    display: block;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 170px !important;
-    object-fit: cover !important;
-    object-position: center top !important;
-    border-radius: 3px;
-    margin: 0 0 12px 0;
-}
-
-.marco-imagen-convocatoria figcaption,
-.marco-imagen-evento figcaption,
-.tarjeta-evento figcaption {
-    display: none;
+    margin: 0 0 14px 0;
 }
 
 .contenido-convocatoria {
@@ -371,29 +329,6 @@ li {
 
 .contenido-convocatoria a:hover {
     text-decoration: underline;
-}
-
-.tarjeta-convocatoria ul,
-.tarjeta-evento ul {
-    margin: 10px 0 14px 20px;
-}
-
-.btn-registro {
-    display: inline-block;
-    margin-top: auto;
-    align-self: flex-start;
-    padding: 8px 16px;
-    background-color: var(--azul-oscuro);
-    color: var(--blanco);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 400;
-    border-radius: 4px;
-    transition: background-color 0.2s ease;
-}
-
-.btn-registro:hover {
-    background-color: var(--azul-medio);
 }
 
 .tabla-responsiva {
@@ -550,9 +485,7 @@ li {
 
 @media (max-width: 900px) {
     .contenedor-convocatorias,
-    .grid-eventos-principal,
-    #eventos > .contenedor-1080 > div:not(.tabla-responsiva),
-    #eventos > div:not(.tabla-responsiva):not(.contenedor-1080) {
+    .contenedor-eventos {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -657,21 +590,6 @@ li {
         flex-direction: column;
     }
 
-    .tarjeta-convocatoria,
-    .tarjeta-evento {
-        flex-direction: column;
-    }
-
-    .marco-imagen-convocatoria,
-    .marco-imagen-evento,
-    .imagen-evento {
-        flex: none;
-        width: 100%;
-        max-width: 100%;
-        height: 170px;
-        margin: 0 0 12px 0;
-    }
-
     .footer-grid {
         grid-template-columns: 1fr;
     }
@@ -679,9 +597,7 @@ li {
 
 @media (max-width: 600px) {
     .contenedor-convocatorias,
-    .grid-eventos-principal,
-    #eventos > .contenedor-1080 > div:not(.tabla-responsiva),
-    #eventos > div:not(.tabla-responsiva):not(.contenedor-1080) {
+    .contenedor-eventos {
         grid-template-columns: 1fr;
     }
 }
