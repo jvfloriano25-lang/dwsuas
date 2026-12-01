@@ -274,19 +274,22 @@ li {
     padding: 18px;
 }
 
-/* Imagen arriba dentro de la tarjeta */
+/* Imagen arriba dentro de la tarjeta (estilo banner uniforme) */
 .marco-imagen-convocatoria {
     width: 100%;
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
     text-align: left;
-    
+    overflow: hidden;
+    border-radius: 3px;
 }
 
 .marco-imagen-convocatoria img {
-    max-width: 150px;
+    display: block;
     width: 100%;
-    height: auto;
-    margin: 5px 0;
+    max-width: 100%; /* Sobrescribe el max-width: 150px anterior */
+    height: 150px;   /* Ajusta esta altura según el tamaño de tus tarjetas */
+    object-fit: cover; /* Recorta sin deformar para mantener todas iguales */
+    margin: 0;
 }
 
 .marco-imagen-convocatoria figcaption {
