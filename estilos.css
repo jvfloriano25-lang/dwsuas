@@ -598,3 +598,30 @@ li {
         height: 56px;
     }
 }
+.oculto {
+    display: none;
+}
+
+.btn-ver-mas {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 20px;
+    background-color: #0056b3; /* Puedes cambiarlo por el color principal de tu página */
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-ver-mas:hover {
+    background-color: #003d82;
+}
+.btn-ver-mas {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
