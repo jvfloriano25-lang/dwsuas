@@ -279,13 +279,15 @@ li {
     width: 100%;
     margin: 0 0 18px 0;
     text-align: left;
+    
 }
 
 .marco-imagen-convocatoria img {
-     max-width: 340px;
+     max-width: 240px;
     width: 100%;
     height: auto;
     margin: 10px 0;
+   object-fit: cover;
 }
 
 .marco-imagen-convocatoria figcaption {
