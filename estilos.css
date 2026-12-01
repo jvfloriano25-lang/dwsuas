@@ -285,7 +285,7 @@ li {
     padding: 20px;
 }
 
-/* Proporción y tamaño idénticos para todas las imágenes de convocatorias y eventos */
+/* Marcos de imagen uniformes */
 .marco-imagen-convocatoria,
 .marco-imagen-evento,
 .imagen-evento {
@@ -299,30 +299,37 @@ li {
     background-color: #f5f5f5;
 }
 
+/* Imágenes dentro de marcos */
 .marco-imagen-convocatoria img,
 .marco-imagen-evento img,
-.imagen-evento img,
-.tarjeta-convocatoria img,
-.tarjeta-evento img,
+.imagen-evento img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 3px;
+    margin: 0;
+}
+
+/* Imágenes directas en tarjetas/sección de eventos y convocatorias (las 3 últimas) */
+.tarjeta-convocatoria > img,
+.tarjeta-evento > img,
 .grid-eventos-principal img,
-#eventos img {
+#eventos section img,
+#eventos article img,
+#eventos div:not(.marco-imagen-convocatoria):not(.marco-imagen-evento):not(.imagen-evento) > img {
     display: block;
     width: 100%;
     max-width: 100%;
     aspect-ratio: 16 / 10;
     height: auto;
+    max-height: 185px;
     object-fit: cover;
     object-position: center top;
     border-radius: 3px;
     margin: 0 0 12px 0;
-}
-
-.marco-imagen-convocatoria img,
-.marco-imagen-evento img,
-.imagen-evento img {
-    height: 100%;
-    aspect-ratio: auto;
-    margin: 0;
 }
 
 .marco-imagen-convocatoria figcaption,
@@ -520,4 +527,171 @@ li {
 
 .footer-copy {
     background-color: var(--azul-medio);
-    text
+    text-align: center;
+    padding: 12px 0;
+}
+
+.footer-copy p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* RESPONSIVO */
+@media (max-width: 960px) {
+    .titulo-sitio h1 {
+        font-size: 22px;
+    }
+
+    .etiqueta-uas {
+        letter-spacing: 4px;
+    }
+}
+
+@media (max-width: 900px) {
+    .contenedor-convocatorias,
+    .grid-eventos-principal,
+    #eventos .contenedor-eventos,
+    #eventos .lista-eventos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 180px;
+    }
+
+    .contenedor-1080 {
+        padding: 0 16px;
+    }
+
+    .header-uas {
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+
+    /* encabezado para telefono */
+    .encabezado-principal {
+        height: auto;
+        background: linear-gradient(180deg, var(--dorado-menu) 48px, var(--azul-oscuro) 48px, var(--azul-medio) 100%);
+        padding-bottom: 18px;
+    }
+
+    .encabezado-fila {
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 8px;
+    }
+
+    .logo-uas {
+        order: 1;
+    }
+
+    .logo-uas img {
+        height: 90px;
+    }
+
+    .logos-institucionales {
+        order: 2;
+        align-items: flex-end;
+    }
+
+    .logos-institucionales img {
+        height: 68px;
+    }
+
+    .titulo-sitio {
+        order: 3;
+        flex-basis: 100%;
+        text-align: center;
+        padding: 12px 10px 6px 10px;
+    }
+
+    .titulo-sitio h1 {
+        font-size: 24px;
+    }
+
+    /* hamburguesa */
+    .boton-hamburguesa {
+        order: 4;
+        display: block;
+        font-size: 34px;
+        line-height: 1;
+        color: var(--arena-medio);
+        cursor: pointer;
+        padding: 4px 10px;
+    }
+
+    .encabezado-secundario {
+        display: none;
+    }
+
+    /* Menú */
+    .menu-principal {
+        display: none;
+    }
+
+    .menu-toggle:checked ~ .menu-principal {
+        display: block;
+    }
+
+    .menu-principal ul {
+        flex-direction: column;
+    }
+
+    .menu-principal li {
+        width: 100%;
+        text-align: center;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .menu-principal li:last-child {
+        border-bottom: none;
+    }
+
+    .contenedor-noticias {
+        flex-direction: column;
+    }
+
+    .tarjeta-convocatoria,
+    .tarjeta-evento {
+        flex-direction: column;
+    }
+
+    .marco-imagen-convocatoria,
+    .marco-imagen-evento,
+    .imagen-evento {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 16 / 10;
+        height: auto;
+        margin: 0 0 12px 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .contenedor-convocatorias,
+    .grid-eventos-principal,
+    #eventos .contenedor-eventos,
+    #eventos .lista-eventos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .logo-uas img {
+        height: 75px;
+    }
+
+    .logos-institucionales img {
+        height: 56px;
+    }
+}
