@@ -283,11 +283,10 @@ li {
 }
 
 .marco-imagen-convocatoria img {
-     max-width: 240px;
+    max-width: 340px;
     width: 100%;
     height: auto;
     margin: 10px 0;
-   object-fit: cover;
 }
 
 .marco-imagen-convocatoria figcaption {
