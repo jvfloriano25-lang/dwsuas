@@ -264,6 +264,15 @@ li {
     align-items: stretch;
 }
 
+/* Si los eventos están en un contenedor directo dentro de #eventos (fuera de tabla o .tabla-responsiva) */
+#eventos > .contenedor-1080 > div:not(.tabla-responsiva),
+#eventos > div:not(.tabla-responsiva):not(.contenedor-1080) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
 .tarjeta-convocatoria,
 .tarjeta-evento {
     display: flex;
@@ -283,12 +292,12 @@ li {
     padding: 20px;
 }
 
-/* Proporción y tamaño uniformes para TODAS las imágenes de convocatorias y eventos */
+/* Marcos de imagen uniformes */
 .marco-imagen-convocatoria,
 .marco-imagen-evento,
 .imagen-evento {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: 170px;
     margin: 0 0 12px 0;
     overflow: hidden;
     border-radius: 3px;
@@ -309,17 +318,17 @@ li {
     margin: 0;
 }
 
+/* Cualquier imagen dentro de tarjetas o de la sección de eventos (excluyendo logos del header/footer) */
 .tarjeta-convocatoria img,
 .tarjeta-evento img,
 .grid-eventos-principal img,
 #eventos img {
     display: block;
-    width: 100%;
-    max-width: 100%;
-    aspect-ratio: 16 / 10;
-    height: auto;
-    object-fit: cover;
-    object-position: center top;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 170px !important;
+    object-fit: cover !important;
+    object-position: center top !important;
     border-radius: 3px;
     margin: 0 0 12px 0;
 }
@@ -541,7 +550,9 @@ li {
 
 @media (max-width: 900px) {
     .contenedor-convocatorias,
-    .grid-eventos-principal {
+    .grid-eventos-principal,
+    #eventos > .contenedor-1080 > div:not(.tabla-responsiva),
+    #eventos > div:not(.tabla-responsiva):not(.contenedor-1080) {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -657,7 +668,7 @@ li {
         flex: none;
         width: 100%;
         max-width: 100%;
-        aspect-ratio: 16 / 10;
+        height: 170px;
         margin: 0 0 12px 0;
     }
 
@@ -668,7 +679,9 @@ li {
 
 @media (max-width: 600px) {
     .contenedor-convocatorias,
-    .grid-eventos-principal {
+    .grid-eventos-principal,
+    #eventos > .contenedor-1080 > div:not(.tabla-responsiva),
+    #eventos > div:not(.tabla-responsiva):not(.contenedor-1080) {
         grid-template-columns: 1fr;
     }
 }
