@@ -598,3 +598,9 @@ li {
         height: 56px;
     }
 }
+.grid-eventos-principal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
